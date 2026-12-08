@@ -5,18 +5,11 @@ OpenCore EFI for the **Xiaomi Mi Notebook 14 (2020) – Intel Core i5-10210U –
 > ## ⚠️ Read this first
 >
 > - **This EFI is not maintained.** I don't plan to update it.
-> - **It is not a proper EFI build.** It's a personal "lifeboat"-style EFI: just enough to get macOS booting and usable on my laptop. Expect rough edges.
-> - **This is a personal project**, shared as-is. It works on my machine and may not work on yours.
-> - **Want a proper, complete Hackintosh build for this laptop? Use this repo instead:**
+> - **It is not a proper EFI build.** It's a personal project made for my own laptop. Expect rough edges.
+> - **Shared as-is.** It works on my machine and may not work on yours.
+> - **Check out this repo for a proper Hackintosh build for this laptop:**
 >   👉 **[itsabhishekolkha/Mi-notebook-14-Hackintosh](https://github.com/itsabhishekolkha/Mi-notebook-14-Hackintosh)**
 > - Use at your own risk. Always back up your data and your current EFI before testing.
-
----
-
-## 📸 Screenshot
-
-<!-- Upload your screenshot to an `images` folder in this repo and keep the file name below (or change it). -->
-![About This Mac](images/about-this-mac.png)
 
 ---
 
@@ -37,11 +30,11 @@ OpenCore EFI for the **Xiaomi Mi Notebook 14 (2020) – Intel Core i5-10210U –
 
 ## ⚙️ Software
 
-| Item     | Version         |
-|----------|-----------------|
-| macOS    | Sequoia 15.8.3  |
-| OpenCore | 1.0.7           |
-| SMBIOS   | MacBookPro16,3  |
+| Item     | Version                |
+|----------|------------------------|
+| macOS    | Sequoia 15.8.3         |
+| OpenCore | 1.0.8 (DEBUG build)    |
+| SMBIOS   | MacBookPro16,3         |
 
 ---
 
@@ -83,16 +76,16 @@ OpenCore EFI for the **Xiaomi Mi Notebook 14 (2020) – Intel Core i5-10210U –
 
 ---
 
-## 🙏 Credits
+## 🙏 Special thanks to
 
-I put this EFI together and configured it myself, but it is built on other people's open-source work, so they deserve credit:
-
-- [Acidanthera](https://github.com/acidanthera) – [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), [Lilu](https://github.com/acidanthera/Lilu), [WhateverGreen](https://github.com/acidanthera/WhateverGreen), [VirtualSMC](https://github.com/acidanthera/VirtualSMC), [AppleALC](https://github.com/acidanthera/AppleALC), [VoodooPS2](https://github.com/acidanthera/VoodooPS2)
-- [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) – I2C trackpad support
-- [OpenIntelWireless](https://github.com/OpenIntelWireless) – [itlwm](https://github.com/OpenIntelWireless/itlwm) and [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware)
+- [Acidanthera](https://github.com/acidanthera) – [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), [Lilu](https://github.com/acidanthera/Lilu), [WhateverGreen](https://github.com/acidanthera/WhateverGreen), [AppleALC](https://github.com/acidanthera/AppleALC), [VirtualSMC](https://github.com/acidanthera/VirtualSMC) (SMCProcessor, SMCBatteryManager, SMCLightSensor), [VoodooPS2](https://github.com/acidanthera/VoodooPS2), [RestrictEvents](https://github.com/acidanthera/RestrictEvents), [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys), [BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM)
+- [OpenIntelWireless](https://github.com/OpenIntelWireless) – [itlwm / AirportItlwm](https://github.com/OpenIntelWireless/itlwm), [IntelBluetoothFirmware / IntelBTPatcher](https://github.com/OpenIntelWireless/IntelBluetoothFirmware)
+- [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) – VoodooI2C and VoodooI2CHID (I2C trackpad)
+- [1Revenger1](https://github.com/1Revenger1/ECEnabler) – ECEnabler
+- [USBToolBox](https://github.com/USBToolBox) – USBToolBox and UTBMap (USB mapping)
 - [Dortania](https://dortania.github.io/OpenCore-Install-Guide/) – OpenCore Install Guide
 - [CorpNewt](https://github.com/corpnewt/GenSMBIOS) – GenSMBIOS
-- [itsabhishekolkha](https://github.com/itsabhishekolkha/Mi-notebook-14-Hackintosh) – the proper, maintained Mi Notebook 14 build I recommend
+- [itsabhishekolkha](https://github.com/itsabhishekolkha/Mi-notebook-14-Hackintosh) – the proper Mi Notebook 14 build
 - Authors of any other kexts or drivers included in the `EFI` folder
 
 ## 📄 License

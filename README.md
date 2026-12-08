@@ -1,32 +1,47 @@
-# Mi Notebook 14 – Hackintosh (macOS Sequoia 15)
+# Mi Notebook 14 (2020) – Hackintosh (macOS Sequoia 15)
 
-OpenCore EFI for the **Xiaomi Mi Notebook 14 (Intel Core i5-10210U)** running **macOS Sequoia 15**.
+OpenCore EFI for the **Xiaomi Mi Notebook 14 (2020) – Intel Core i5-10210U – Model 147 EFI**, running **macOS Sequoia 15**.
 
-> ⚠️ **Work in progress:** This EFI is **not fully optimized**. It works on my machine, but some things are still missing or untested. Use at your own risk, and always back up your data and your current EFI before testing.
+> ## ⚠️ Read this first
+>
+> - **This EFI is not maintained.** I don't plan to update it.
+> - **It is not a proper EFI build.** It's a personal "lifeboat"-style EFI: just enough to get macOS booting and usable on my laptop. Expect rough edges.
+> - **This is a personal project**, shared as-is. It works on my machine and may not work on yours.
+> - **Want a proper, complete Hackintosh build for this laptop? Use this repo instead:**
+>   👉 **[itsabhishekolkha/Mi-notebook-14-Hackintosh](https://github.com/itsabhishekolkha/Mi-notebook-14-Hackintosh)**
+> - Use at your own risk. Always back up your data and your current EFI before testing.
+
+---
+
+## 📸 Screenshot
+
+<!-- Upload your screenshot to an `images` folder in this repo and keep the file name below (or change it). -->
+![About This Mac](images/about-this-mac.png)
 
 ---
 
 ## 💻 Hardware
 
-| Component         | Details                                   |
-|-------------------|-------------------------------------------|
-| Model             | Xiaomi Mi Notebook 14                     |
-| CPU               | Intel Core i5-10210U (Comet Lake)         |
-| iGPU              | Intel UHD Graphics 620                    |
-| dGPU              | NVIDIA (if present on your model) – not supported, disabled |
-| RAM               | [e.g. 8 GB DDR4]                          |
-| Storage           | [e.g. NVMe SSD]                           |
-| Wi-Fi / Bluetooth | [e.g. Intel AX200 / stock card]           |
-| Display           | 14" 1920x1080                             |
+| Component         | Details                                                        |
+|-------------------|----------------------------------------------------------------|
+| Model             | Xiaomi Mi Notebook 14 (2020)                                   |
+| CPU               | Intel Core i5-10210U (Comet Lake) – **no CPU spoofing required** |
+| iGPU              | Intel UHD Graphics 620                                         |
+| dGPU              | None                                                           |
+| RAM               | 8 GB DDR4                                                      |
+| Storage           | 256 GB SATA M.2 SSD                                            |
+| Wi-Fi / Bluetooth | Stock card (unchanged)                                         |
+| Trackpad          | ELAN2304 (I2C)                                                 |
+| Keyboard          | PS/2                                                           |
+| Display           | 14" 1920x1080                                                  |
 
 ## ⚙️ Software
 
-| Item         | Version                  |
-|--------------|--------------------------|
-| macOS        | Sequoia 15.x             |
-| OpenCore     | [e.g. 1.0.x]             |
-| SMBIOS       | [e.g. MacBookPro16,2]    |
-| BIOS version | [version]                |
+| Item     | Version         |
+|----------|-----------------|
+| macOS    | Sequoia 15.8.3  |
+| OpenCore | 1.0.7           |
+| SMBIOS   | MacBookPro16,3  |
 
 ---
 
@@ -39,55 +54,47 @@ OpenCore EFI for the **Xiaomi Mi Notebook 14 (Intel Core i5-10210U)** running **
 - [x] Keyboard
 - [x] Wi-Fi
 - [x] Bluetooth
+- [x] Webcam *(should work – not tested)*
 
-## ❌ Not Working / Untested
+## ❌ Not Working
 
-- [ ] Webcam – untested / not working
-- [ ] Internal microphone – untested / not working
-- [ ] NVIDIA dGPU – not supported by macOS
+- [ ] **Internal microphone** – it uses Intel SST, which macOS doesn't support
 
-> This laptop has no fingerprint reader, so there is nothing to configure there.
-
-> Sleep / wake, USB ports, and other features are not listed above because I haven't confirmed them. Feel free to open an issue if you test them.
+> Anything not listed above is untested. This laptop has no fingerprint reader.
 
 ---
 
 ## 🔧 BIOS Settings
 
-| Setting         | Value    |
-|-----------------|----------|
-| VT-d            | Disabled |
-| Secure Boot     | Disabled |
-| CFG Lock        | Disabled (or use the `AppleCpuPmCfgLock` / `AppleXcpmCfgLock` quirks) |
-| DVMT Pre-Alloc  | 64 MB or higher |
-| Fast Boot       | Disabled |
-| SATA Mode       | AHCI     |
-
-> Adjust to match what you actually use on your machine.
+| Setting     | Value    |
+|-------------|----------|
+| Secure Boot | Disabled |
 
 ---
 
 ## 🚀 Installation
 
 1. Download this repository (or just the `EFI` folder).
-2. **Generate your own SMBIOS** (Serial, MLB, SmUUID, ROM) with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) and put the values in `config.plist`.
-3. Copy the `EFI` folder to the EFI partition of your USB installer.
-4. Boot from the USB and follow the [OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/).
-5. After installing, copy the EFI to your internal drive's EFI partition.
-
-## 📝 Notes
-
-- This EFI is still being improved. Expect rough edges (power management, sleep, camera/mic).
-- Never use someone else's serial number. Always generate your own.
+2. **Generate your own SMBIOS** (Serial, MLB, SmUUID, ROM) for `MacBookPro16,3` using [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) and put the values in `config.plist` under `PlatformInfo → Generic`.
+3. **Check your serial number** on Apple's [Check Coverage](https://checkcoverage.apple.com) page. It should come back as invalid / not found. If it shows a real Mac with a purchase date, generate a new one. Never use a serial that belongs to a real device.
+4. Copy the `EFI` folder to the EFI partition of your USB installer.
+5. Boot from the USB and follow the [OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/).
+6. After installing, copy the EFI to your internal drive's EFI partition.
 
 ---
 
 ## 🙏 Credits
 
-- [Acidanthera](https://github.com/acidanthera) – OpenCore, Lilu, WhateverGreen, AppleALC, VirtualSMC
-- [Dortania](https://dortania.github.io/) – OpenCore Install Guide
-- Authors of any other kexts included in this EFI
+I put this EFI together and configured it myself, but it is built on other people's open-source work, so they deserve credit:
+
+- [Acidanthera](https://github.com/acidanthera) – [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), [Lilu](https://github.com/acidanthera/Lilu), [WhateverGreen](https://github.com/acidanthera/WhateverGreen), [VirtualSMC](https://github.com/acidanthera/VirtualSMC), [AppleALC](https://github.com/acidanthera/AppleALC), [VoodooPS2](https://github.com/acidanthera/VoodooPS2)
+- [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) – I2C trackpad support
+- [OpenIntelWireless](https://github.com/OpenIntelWireless) – [itlwm](https://github.com/OpenIntelWireless/itlwm) and [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware)
+- [Dortania](https://dortania.github.io/OpenCore-Install-Guide/) – OpenCore Install Guide
+- [CorpNewt](https://github.com/corpnewt/GenSMBIOS) – GenSMBIOS
+- [itsabhishekolkha](https://github.com/itsabhishekolkha/Mi-notebook-14-Hackintosh) – the proper, maintained Mi Notebook 14 build I recommend
+- Authors of any other kexts or drivers included in the `EFI` folder
 
 ## 📄 License
 
-MIT License – see [LICENSE](LICENSE).
+MIT License – see [LICENSE](LICENSE). Third-party kexts and drivers keep their own licenses.

@@ -1,10 +1,10 @@
 <h1 align="center">macOS on Mi Notebook 14 (2020)</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-Sequoia%2015-blue" alt="macOS Sequoia 15">
-  <img src="https://img.shields.io/badge/OpenCore-1.0.8%20DEBUG-green" alt="OpenCore 1.0.8 DEBUG">
+  <img src="https://img.shields.io/badge/macOS-Sequoia_15-blue" alt="macOS Sequoia 15">
+  <img src="https://img.shields.io/badge/OpenCore-1.0.8_DEBUG-green" alt="OpenCore 1.0.8 DEBUG">
   <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License">
-  <img src="https://img.shields.io/badge/status-not%20maintained-red" alt="Not maintained">
+  <img src="https://img.shields.io/badge/status-not_maintained-red" alt="Not maintained">
 </p>
 
 <p align="center">
